@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台中特色餐廳指南 | Taichung Gastronomy Guide</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #003334;
+            --accent: #ac3509;
+            --surface: #faf9f8;
+            --text-main: #1a1c1c;
+            --text-muted: #3f4849;
+            --glass: rgba(255, 255, 255, 0.7);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--surface);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(250, 249, 248, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('hero.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 0 10%;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .btn:hover {
+            background: transparent;
+            border-color: white;
+            transform: translateY(-3px);
+        }
+
+        /* --- Section Styling --- */
+        section {
+            padding: 100px 10%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header span {
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            margin-top: 10px;
+            color: var(--primary);
+        }
+
+        /* --- Restaurant Cards --- */
+        .restaurant-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .card-img {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--glass);
+            backdrop-filter: blur(5px);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .card-body {
+            padding: 30px;
+        }
+
+        .card-body h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .card-body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .location {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.8rem;
+            color: var(--accent);
+        }
+
+        /* --- Menu Section --- */
+        .menu-section {
+            background-color: #f1f0f0;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .menu-image {
+            flex: 1;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+        }
+
+        .menu-image img {
+            width: 100%;
+            display: block;
+            transition: transform 1s ease;
+        }
+
+        .menu-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .menu-content {
+            flex: 1;
+        }
+
+        .menu-item {
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #ccc;
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .menu-item-header h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .menu-item p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* --- Map Section --- */
+        .map-container {
+            width: 100%;
+            height: 500px;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 80px 10% 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-info div {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .footer-info span {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 968px) {
+            .hero-content h1 { font-size: 3rem; }
+            .menu-section { flex-direction: column; }
+            .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="logo">Taichung Gastronomy</div>
+        <div class="nav-links">
+            <a href="#restaurants">精選餐廳</a>
+            <a href="#menu">特色菜單</a>
+            <a href="#map">美食地圖</a>
+            <a href="#footer">聯絡資訊</a>
+        </div>
+        <a href="#map" class="btn" style="padding: 0.6rem 1.5rem; font-size: 0.8rem;">探索地圖</a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span>探索城市之魂</span>
+            <h1>品味台中：<br>文化與創意的美食饗宴</h1>
+            <p>從米其林三星的精緻料理到傳統茶文化的現代演繹，為您開啟一段台中的味覺旅程。</p>
+            <a href="#restaurants" class="btn">開始探索</a>
+        </div>
+    </section>
+
+    <section id="restaurants">
+        <div class="section-header">
+            <span>The Selection</span>
+            <h2>精選特色餐廳</h2>
+        </div>
+        <div class="restaurant-grid">
+            <!-- Card 1: JL Studio -->
+            <div class="card" id="restaurant-jl">
+                <div class="card-img" style="background-image: url('interior.png');">
+                    <div class="badge">Michelin 3-Star</div>
+                </div>
+                <div class="card-body">
+                    <h3>JL Studio</h3>
+                    <p>主廚 Jimmy Lim 將新加坡風味與台灣在地食材完美融合，以現代烹飪技法重新詮釋南洋經典料理。</p>
+                    <div class="card-footer">
+                        <div class="location">
+                            <span class="material-symbols-outlined">location_on</span>
+                            西屯區 台灣大道四段
+                        </div>
+                        <div class="status" style="font-size: 0.8rem; font-weight: 600;">現代新加坡料理</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Miyahara -->
+            <div class="card" id="restaurant-miyahara">
+                <div class="card-img" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDL4Xns_CV85Fp4mYJtvWylZW6SSwnWGsS5gz0yrkpV2125sTEh73I0OZZ-zW39-22wTlBNjJgr5T79FBcKzhjs4pK1hPGgwxc-xlYxNofvHkLWRP1i4JrVmHGA51k5dmGs4pTRsb08dbiqIhK3zGEiJfgWAoDBUaVAcI2aNfqFCNcHTRyDwNpDzaIa0crRE79ll2gbxI4gE_Z59_wq8Yp0wHOjx8VC6_hPD-MKPwXLNylDg4efjHWoiHbUby5EM7WpRGFL0peP5o1E');">
+                    <div class="badge">Heritage Icon</div>
+                </div>
+                <div class="card-body">
+                    <h3>宮原眼科 Miyahara</h3>
+                    <p>前身為眼科診所的紅磚建築，現已轉型為台中地標，提供極具創意的冰淇淋與傳統糕點伴手禮。</p>
+                    <div class="card-footer">
+                        <div class="location">
+                            <span class="material-symbols-outlined">location_on</span>
+                            中區 中山路
+                        </div>
+                        <div class="status" style="font-size: 0.8rem; font-weight: 600;">甜點與古蹟</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Forchetta -->
+            <div class="card" id="restaurant-forchetta">
+                <div class="card-img" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCrBKQJ_XPDaHrnTZzzwiuDPZw__ZVw-HayhtaJ5jzna3oxIqNF9ps_MERp72F5TVBGEWfaRKRUmnEQD0O4I2cIr72wQg2gBk9iBlHsJ1PXULrHPXp4FjnVGjQWrMnL6IGlKnQqa2-c1ohKAheL8M91sUcPKxGwxw7Qxz0zQszbgyshHbykfatNw9kHggnFAxS0zkPIu-bFatknX174R9VCUmiOMtbw-TOwH0_fLMXzdDR-rkqik4MIcotzsDu_Wa6Bm8kF4FeXFS9d');">
+                    <div class="badge">Michelin 1-Star</div>
+                </div>
+                <div class="card-body">
+                    <h3>Forchetta</h3>
+                    <p>堅持「叉子 (Forchetta)」的精神，融合地中海料理靈魂與台灣農產，呈現驚豔的無菜單創意料理。</p>
+                    <div class="card-footer">
+                        <div class="location">
+                            <span class="material-symbols-outlined">location_on</span>
+                            西屯區 惠中七街
+                        </div>
+                        <div class="status" style="font-size: 0.8rem; font-weight: 600;">歐陸創意料理</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="menu-section">
+        <div class="menu-image">
+            <img src="menu.png" alt="Taichung Featured Menu Items">
+        </div>
+        <div class="menu-content">
+            <div class="section-header" style="text-align: left; margin-bottom: 40px;">
+                <span>Signature Flavors</span>
+                <h2>特色菜單與風味</h2>
+            </div>
+            
+            <div class="menu-item" id="menu-1">
+                <div class="menu-item-header">
+                    <h4>玫瑰之光冰淇淋</h4>
+                    <span>Miyahara Exclusive</span>
+                </div>
+                <p>融合在地水果與精緻巧克力的視覺饗宴，每一口都是對歷史的致敬。</p>
+            </div>
+
+            <div class="menu-item" id="menu-2">
+                <div class="menu-item-header">
+                    <h4>經典珍珠奶茶</h4>
+                    <span>Chun Shui Tang Original</span>
+                </div>
+                <p>誕生於台中的世界級飲品，細緻的小粉圓與香濃奶茶的完美平衡。</p>
+            </div>
+
+            <div class="menu-item" id="menu-3">
+                <div class="menu-item-header">
+                    <h4>慢燉牛小排佐煙燻蔬果</h4>
+                    <span>JL Studio Signature</span>
+                </div>
+                <p>選用在地頂級食材，結合南洋香料，呈現層次豐富的現代口感。</p>
+            </div>
+
+            <a href="#" class="btn" style="background: transparent; border-color: var(--primary); color: var(--primary);">查看完整菜單</a>
+        </div>
+    </section>
+
+    <section id="map">
+        <div class="section-header">
+            <span>Neighborhoods</span>
+            <h2>美食分佈地圖</h2>
+        </div>
+        <div class="map-container">
+            <!-- Google Maps Embed centered on Taichung -->
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m12!1m3!1d116521.14917415848!2d120.57502755259838!3d24.122177303350254!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x346917cc13f9a307%3A0x8115d31359a56ad3!2z6Ie65Lit5biC!5e0!3m2!1szh-TW!2stw!4v1715150000000!5m2!1szh-TW!2stw" 
+                width="100%" 
+                height="100%" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade"
+                id="google-map-iframe">
+            </iframe>
+        </div>
+    </section>
+
+    <footer id="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h2>Taichung Gastronomy</h2>
+                <p>致力於推廣台中獨特的飲食文化，<br>為每一位旅人策劃最難忘的味蕾回憶。</p>
+            </div>
+            <div class="footer-info">
+                <h4>聯絡資訊</h4>
+                <div style="margin-top: 20px;">
+                    <span class="material-symbols-outlined">call</span>
+                    <p>+886 4 1234 5678</p>
+                </div>
+                <div>
+                    <span class="material-symbols-outlined">mail</span>
+                    <p>service@taichung-food.tw</p>
+                </div>
+            </div>
+            <div class="footer-info">
+                <h4>地址資訊</h4>
+                <div style="margin-top: 20px;">
+                    <span class="material-symbols-outlined">location_on</span>
+                    <p>台中市西屯區台灣大道三段 99 號<br>(台中市政府總部)</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2024 台中特色餐廳指南 | 每一口都是驚喜
+        </div>
+    </footer>
+
+    <script>
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                nav.style.padding = '0.8rem 5%';
+                nav.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
+            } else {
+                nav.style.padding = '1.5rem 5%';
+                nav.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
